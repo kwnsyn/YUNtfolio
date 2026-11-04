@@ -1,0 +1,37 @@
+@font-face {
+  font-family: "DOS Gothic";
+  src: url("../../font/DOSGothic.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.boot-screen { position: relative; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; overflow: hidden; padding: 48px 24px; color: #d8f5d2; background: #080b0a; font-family: "DOS Gothic", "Cascadia Mono", Consolas, monospace; }
+.boot-screen::before { position: absolute; inset: 0; pointer-events: none; content: ""; opacity: .12; background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgb(0 0 0 / 55%) 4px); }
+.boot-terminal { position: relative; width: min(100%, 680px); min-height: 380px; font-family: "DOS Gothic", "Cascadia Mono", Consolas, monospace; text-shadow: 0 0 12px rgb(126 255 112 / 16%); }
+.boot-terminal p { margin: 0; }
+.boot-command { color: #a8f69e; font-size: clamp(14px, 2vw, 17px); }
+.boot-terminal > .boot-command:first-child { margin-bottom: 32px; }
+.boot-log { display: grid; grid-template-rows: repeat(7, 20px); gap: 11px; height: 206px; font-size: clamp(12px, 1.8vw, 15px); }
+.boot-line, .boot-loading { display: flex; align-items: center; height: 20px; }
+.boot-line { justify-content: space-between; gap: 20px; animation: boot-appear 180ms ease-out both; }
+.boot-status { color: #a8f69e; }
+.boot-loading { color: #b7c8b4; }
+.boot-cursor { margin-left: 5px; animation: boot-blink 800ms steps(2, start) infinite; }
+.boot-ready { margin: 22px 0 10px !important; color: #e4ffe0; font-size: clamp(15px, 2vw, 18px); letter-spacing: .12em; }
+.boot-skip { position: absolute; right: 24px; bottom: 28px; display: flex; gap: 10px; align-items: center; border: 1px solid rgb(186 220 179 / 24%); border-radius: 999px; padding: 10px 15px; color: #c6d3c2; background: rgb(255 255 255 / 4%); font: inherit; font-size: 12px; cursor: pointer; }
+.boot-skip:hover, .boot-skip:focus-visible { border-color: #a8f69e; outline: none; }
+@keyframes boot-appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes boot-blink { to { visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .boot-screen *, .boot-screen *::before, .boot-screen *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+@font-face {
+  font-family: "DOS Gothic";
+  src: url("../../font/DOSGothic.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+.boot-screen {
+  font-family: "DOS Gothic", "Cascadia Mono", Consolas, monospace;
+}

@@ -1,0 +1,7 @@
+.desktop-placeholder { position: relative; display: grid; min-height: 100vh; min-height: 100svh; place-items: center; overflow: hidden; color: #f5f7ff; background: radial-gradient(ellipse at 50% 42%, #385a83, #192d4b 45%, #101a2c); font-family: "Segoe UI", Arial, sans-serif; }
+.desktop-brand { position: absolute; top: 28px; left: 32px; font-size: 13px; font-weight: 700; letter-spacing: .14em; }
+.desktop-placeholder section { padding: 32px; text-align: center; }
+.desktop-placeholder small { color: #b8d5ff; letter-spacing: .2em; }
+.desktop-placeholder h1 { margin: 12px 0; font-size: clamp(24px, 4vw, 38px); font-weight: 500; }
+.desktop-placeholder p { color: #d0d9e8; }
+.desktop-placeholder footer { position: absolute; right: 16px; bottom: 14px; left: 16px; height: 52px; border: 1px solid rgb(255 255 255 / 20%); border-radius: 16px; background: rgb(255 255 255 / 14%); backdrop-filter: blur(24px); }
