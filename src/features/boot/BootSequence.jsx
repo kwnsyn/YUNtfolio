@@ -3,11 +3,13 @@ import bootMessages from "./bootMessages.js";
 import "./boot.css";
 
 const LINE_DELAY = 470;
+const STATUS_CHANGE_DELAY = 700;
 const LOADING_DELAY = 650;
 const READY_DELAY = 900;
 
 function BootSequence({ onComplete }) {
   const [visibleLineCount, setVisibleLineCount] = useState(0);
+  const [statusByIndex, setStatusByIndex] = useState(() => bootMessages.map(() => "READY"));
   const [showLoading, setShowLoading] = useState(false);
   const [showReady, setShowReady] = useState(false);
 
@@ -17,9 +19,16 @@ function BootSequence({ onComplete }) {
       return undefined;
     }
 
-    const timers = bootMessages.map((_, index) =>
-      window.setTimeout(() => setVisibleLineCount(index + 1), LINE_DELAY * (index + 1)),
-    );
+    const timers = [];
+    bootMessages.forEach(([_, finalStatus], index) => {
+      const lineAt = LINE_DELAY * (index + 1);
+      timers.push(window.setTimeout(() => setVisibleLineCount(index + 1), lineAt));
+      if (finalStatus !== "READY") {
+        timers.push(window.setTimeout(() => {
+          setStatusByIndex((statuses) => statuses.map((status, statusIndex) => statusIndex === index ? finalStatus : status));
+        }, lineAt + STATUS_CHANGE_DELAY));
+      }
+    });
     const allStatusesAt = LINE_DELAY * bootMessages.length;
     const loadingAt = allStatusesAt + LOADING_DELAY;
     const readyAt = loadingAt + READY_DELAY;
@@ -34,8 +43,8 @@ function BootSequence({ onComplete }) {
       <section className="boot-terminal" aria-live="polite">
         <p className="boot-command">C:\&gt; BOOT</p>
         <div className="boot-log">
-          {bootMessages.slice(0, visibleLineCount).map(([label, status]) => (
-            <p className="boot-line" key={label}><span>{label}</span><span className="boot-status">{status}</span></p>
+          {bootMessages.slice(0, visibleLineCount).map(([label], index) => (
+            <p className="boot-line" key={label}><span>{label}</span><span className="boot-status">{statusByIndex[index]}</span></p>
           ))}
           {showLoading && <p className="boot-loading">Loading YUNtfolio<span className="boot-cursor">_</span></p>}
         </div>
